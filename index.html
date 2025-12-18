@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manjushree </title>
+    <style>
+      #down-sign::after {
+        content: "▼";
+      }
+      .navigation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 230px;
+        position: fixed;
+        width: 100%;
+        z-index: 1000000;
+      }
+      .logo-header {
+        flex: 30%;
+      }
+      .nav {
+        flex: 70%;
+      }
+
+      ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #033c5a;
+      }
+
+      li {
+        float: left;
+      }
+
+      li a,
+      .dropbtn {
+        display: inline-block;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        padding: 18px 20px;
+        background-color: #033c5a;
+      }
+
+      li a:hover,
+      .dropdown:hover .dropbtn {
+        color: yellow;
+      }
+
+      .dropdown {
+        display: inline-block;
+        position: relative;
+      }
+
+      .dropdown-links {
+        display: none;
+        position: fixed;
+        color: white;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 50;
+      }
+
+      .dropdown-links a {
+        color: lightblue;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: smaller;
+      }
+
+      .dropdown-links a:hover {
+        color: yellow;
+      }
+
+      .dropdown:hover .dropdown-links {
+        display: block;
+      }
+      #manjushreelogo {
+        width: 300px;
+        height: 100px;
+      }
+      .nav {
+        font-size: 32px;
+      }
+      .bg-img {
+        background: url(slide2.jpg);
+        width: 100%;
+        height: 758px;
+      }
+      .intro-manjushree {
+        display: flex;
+      }
+      .intro-text {
+        flex: 70%;
+        left: 98px;
+        position: relative;
+      }
+      .intro-img {
+        flex: 30%;
+        position: relative;
+        right: 109px;
+      }
+      #why-img {
+        width: 100px;
+        height: 100px;
+      }
+      #goal-img {
+        width: 100px;
+        height: 100px;
+      }
+      #diploma-img {
+        width: 100px;
+        height: 100px;
+      }
+      button {
+        color: white;
+        background-color: red;
+        border: 1px red solid;
+        padding: 10px;
+      }
+      button:hover {
+        background-color: blue;
+        border: 1px solid blue;
+      }
+      .three-box {
+        display: flex;
+        margin-top: 10px;
+      }
+      .first-box {
+        flex: 33.33%;
+        border: 1px grey solid;
+        background-color: #f1f1f1;
+        margin: 10px;
+        align-content: center;
+        text-align: center;
+        padding: 10px;
+        padding-bottom: 20px;
+        box-shadow: 3px 3px 4px 0px #a1a0a0;
+      }
+      .second-box {
+        flex: 33.33%;
+        background-color: #f1f1f1;
+        border: 1px solid grey;
+        margin: 10px;
+        align-content: center;
+        text-align: center;
+        padding: 10px;
+        padding-bottom: 20px;
+        box-shadow: 3px 3px 4px 0px #a1a0a0;
+      }
+      .third-box {
+        flex: 33.33%;
+        background-color: #f1f1f1;
+        border: 1px solid grey;
+        margin: 10px;
+        align-content: center;
+        text-align: center;
+        padding: 10px;
+        padding-bottom: 20px;
+        box-shadow: 3px 3px 4px 0px #a1a0a0;
+      }
+      .what-we-do {
+        display: flex;
+        justify-content: center;
+        background-color: #004568;
+        padding-top: 7px;
+        margin-top: -34px;
+      }
+      .what-we-do-img {
+        width: 100px;
+        height: 100px;
+      }
+      .placement {
+        background-color: #f1f1f1;
+        width: 191px;
+        margin: 10px;
+        padding: 28px;
+        text-align: center;
+        font-size: 30px;
+      }
+      .training {
+        background-color: #f1f1f1;
+        width: 191px;
+        margin: 10px;
+        padding: 28px;
+        text-align: center;
+        font-size: 30px;
+      }
+      .recruitment {
+        background-color: #f1f1f1;
+        width: 191px;
+        margin: 10px;
+        padding: 28px;
+        text-align: center;
+        font-size: 30px;
+      }
+      .consulting {
+        background-color: #f1f1f1;
+        width: 191px;
+        margin: 10px;
+        padding: 28px;
+        text-align: center;
+        font-size: 30px;
+      }
+      .random-text {
+        color: white;
+        background-color: #004568;
+        text-align: center;
+        align-content: center;
+        padding: 10px 10px;
+      }
+      .what-we-do-img {
+        transition: all 0.3s ease;
+        filter: none;
+      }
+      .what-we-do:hover .what-we-do-img {
+        filter: grayscale(100%);
+        opacity: 0.5;
+      }
+      .what-we-do:hover .what-we-do-img:hover {
+        filter: drop-shadow(0 0 25px cyan) brightness(1.3);
+        opacity: 1;
+      }
+      .manjushree-office-box {
+        display: flex;
+        background-color: #ddf1f7;
+        margin: 20px;
+      }
+      .manjushree-office-img {
+        height: 200px;
+        width: 200px;
+      }
+      .manjushree-office-imge {
+        flex: 40%;
+        text-align: center;
+        align-content: center;
+        padding-top: 72px;
+      }
+      .manjushree-office-text {
+        flex: 60%;
+        padding-top: 40px;
+        font-size: 18px;
+      }
+      .director-one {
+        display: flex;
+        background-color: #ddf1f7;
+        margin: 20px;
+        gap: 72px;
+      }
+      .director-one-img {
+        width: 200px;
+        height: 200px;
+      }
+      .director-one-img-box {
+        flex: 30%;
+        text-align: center;
+        align-content: center;
+        padding-top: 72px;
+      }
+      .director-one-text {
+        flex: 70%;
+        font-size: 18px;
+        padding-top: 40px;
+        padding-left: 80px;
+      }
+      .director-two {
+        display: flex;
+        background-color: #ddf1f7;
+        margin: 20px;
+        gap: 80px;
+      }
+      .director-two-img {
+        width: 200px;
+        height: 200px;
+      }
+      .director-two-img-box {
+        flex: 30%;
+        text-align: center;
+        align-content: center;
+        padding-top: 44px;
+      }
+      .director-two-text {
+        flex: 70%;
+        font-size: 18px;
+        padding-top: 10px;
+        padding-right: 80px;
+      }
+      .director-three {
+        display: flex;
+        gap: 80px;
+        background-color: #ddf1f7;
+        margin: 20px;
+      }
+      .director-three-img {
+        width: 200px;
+        height: 200px;
+      }
+      .director-three-img-box {
+        flex: 30%;
+        text-align: center;
+        align-content: center;
+        padding-top: 44px;
+      }
+      .director-three-text {
+        flex: 70%;
+        font-size: 18px;
+        padding-top: 44px;
+        padding-left: 80px;
+      }
+      .director-four {
+        display: flex;
+        gap: 80px;
+        background-color: #ddf1f7;
+        margin: 20px;
+      }
+      .director-four-img {
+        width: 200px;
+        height: 200px;
+      }
+      .director-four-img-box {
+        flex: 30%;
+        text-align: center;
+        align-content: center;
+        padding-top: 40px;
+      }
+      .director-four-text {
+        font-size: 18px;
+        flex: 70%;
+        padding-right: 111px;
+        padding-bottom: 20px;
+      }
+      .contact-div {
+        font-size: 38px;
+        color: white;
+        align-content: center;
+        text-align: center;
+        margin-top: 55px;
+      }
+      .contact-div-box {
+        background-color: #00434e;
+      }
+      .contact-div-two {
+        color: #ffb410;
+        text-align: center;
+        align-content: center;
+        font-size: 20px;
+        font-weight: bolder;
+        margin-top: -45px;
+      }
+      .contact-div-three {
+        color: white;
+        text-align: center;
+        align-content: center;
+        font: 18px Orienta;
+      }
+      .footer-div {
+        color: white;
+        background-color: #001c2a;
+        text-align: center;
+        align-content: center;
+        font: 18px Orienta;
+      }
+    </style>
+  </head>
+  <body style="margin: 0">
+    <div class="container" style="margin: 0">
+      <div class="navigation" style="background-color: #033c5a">
+        <div class="logo-header">
+          <a href="#">
+            <img
+              src="manjushreelogo.png"
+              alt="manjushreelogo"
+              id="manjushreelogo"
+            />
+          </a>
+        </div>
+        <div class="nav">
+          <ul>
+            <li><a href="manjushree-1.html">Home</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn" id="down-sign">About Us</a>
+              <div class="dropdown-links">
+                <a href="manjushree-about-us-introduction.html">Introduction</a>
+                <a href="manjushree-about-us-why.html">Why Manjushree?</a>
+                <a href="manjushree-mission-objectives.html"
+                  >Our Mission, Vision<br />
+                  and Objectives</a
+                >
+              </div>
+            </li>
+            <li>
+              <a href="manjushree-ourteams.html" target="_blank">Our team</a>
+            </li>
+            <li class="dropdown"> 
+              <a href="#" class="dropbtn" id="down-sign">What we do</a>
+              <div class="dropdown-links">
+                <a href="#">Consulting</a>
+                <a href="#">Training</a>
+                <a href="#">Recruitment</a>
+                <a href="#">Placement</a>
+              </div>
+            </li>
+            <li>
+              <a href="manjushree-gallery.html" target="_blank">Gallery</a>
+            </li>
+            <li><a href="manjushree-contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-img"></div>
+      <div class="intro-manjushree">
+        <div class="intro-text">
+          <h1 style="font-size: 50px; color: green">
+            Introduction to Manjushree Overseas
+          </h1>
+          <p style="font-size: 20px">
+            Manjushree Overseas Service (P) Ltd. Specializes in the recruitment
+            of Technical, Non-technical,<br />
+            Management and Business Development professionals. Our concentration
+            is primarily focused in Technical<br />
+            and Non-technical Personnel. The company performs searches
+            worldwide, through its professional contacts<br />
+            and through arrangements with a select group of recruiting firms.
+            Manjushree conducts retained as well as<br />
+            contingency searches for its clients. We believe in quality, not
+            quantity.
+          </p>
+        </div>
+        <div class="intro-img">
+          <img src="fav-manjushree.png" alt="logo" />
+        </div>
+      </div>
+      <div class="three-box">
+        <div class="first-box">
+          <h1 style="color: red"></h1>
+          <img src="why.png" alt="why" id="why-img" />
+          <p>
+            We have a clear vision of our aims and objectives,<br />
+            which is supported by a value-driven culture of our<br />
+            organization. The strict selection procedure adopted<br />
+            by our professional selection team ensures that we<br />
+            deliver exactly what our clients require.
+          </p>
+          <button>Read More</button>
+        </div>
+        <div class="second-box">
+          <h1 style="color: red">Our Mission, Vision and Objectives</h1>
+          <img src="goal.png" alt="goal" id="goal-img" />
+          <p>
+            We are Manpower Company wanting to recruit skilled<br />
+            and enthusiastic job seekers. We have tie-ups with<br />
+            many renowned Companies who are interested in<br />
+            hard working people. We act as the bridge between<br />
+            you and the companies that you want.
+          </p>
+          <button>Read More</button>
+        </div>
+        <div class="third-box">
+          <h1 style="color: red">Licence & Certificate</h1>
+          <img src="diploma.png" alt="diploma" id="diploma-img" />
+          <p>
+            Our expertise has been refined and honed to<br />
+            perfection over the years. Manjushree secured the<br />
+            overseas employment promoters license and is<br />
+            approved by Ministry of Labor, Government of Nepal<br />
+            Registration No: 423/2060/2061.
+          </p>
+          <button>Read More</button>
+        </div>
+      </div>
+
+      <div class="header">
+        <h1 class="random-text">What we do</h1>
+      </div>
+      <div class="what-we-do">
+        <div class="consulting">
+          <img
+            src="consulting.png"
+            alt="consulting"
+            class="what-we-do-img"
+            id="consulting"
+          />
+          <p>Consulting</p>
+        </div>
+        <div class="training">
+          <img
+            src="training_.png"
+            alt="training"
+            class="what-we-do-img"
+            id="training"
+          />
+          <p>Training</p>
+        </div>
+        <div class="recruitment">
+          <img
+            src="recruitment_.png"
+            alt="recruitment"
+            class="what-we-do-img"
+            id="recruitment"
+          />
+          <p>Recruitment</p>
+        </div>
+        <div class="placement">
+          <img
+            src="placement_.png"
+            alt="placement"
+            class="what-we-do-img"
+            id="placement"
+          />
+          <p>Placement</p>
+        </div>
+      </div>
+      <div class="manjushree-office-box">
+        <div class="manjushree-office-imge">
+          <img
+            src="manjushree-overseas-office.jpeg"
+            alt="office"
+            class="manjushree-office-img"
+          />
+          <p style="color: #444444">Manjushree Overseas</p>
+        </div>
+        <div class="manjushree-office-text">
+          <h1 style="color: green">Message From Manjushree Overseas</h1>
+          <p>
+            Welcome to Manjushree Overseas (P) Ltd., which is rendering service
+            in the field of manpower recruitment for the global market. We
+            especially welcome people who are willing to work abroad.
+          </p>
+
+          <p>
+            Our firm has always believed in the philosophy of quality and our
+            motto is to make our Customers delighted with “Total Satisfaction”
+            through personal, quality as well as professional and continue to
+            uphold this distinction.
+          </p>
+          <button>Read More</button>
+        </div>
+      </div>
+      <div class="director-one">
+        <div class="director-one-text">
+          <h1 style="color: green">Message from director</h1>
+          <p>
+            Welcome to Manjushree Overseas (P) Ltd., which is rendering service
+            in the field of manpower recruitment for the global market. We
+            especially welcome people who are willing to work abroad.
+          </p>
+          <p>
+            Our firm has always believed in the philosophy of quality and our
+            motto is to make our Customers delighted with “Total Satisfaction”
+            through personal, quality as well as professional and continue to
+            uphold this distinction.
+          </p>
+          <button>Read More</button>
+        </div>
+        <div class="director-one-img-box">
+          <img
+            src="Narayan_Malla.jpg"
+            alt="director-one"
+            class="director-one-img"
+          />
+          <p style="color: #444444">Narayan Malla</p>
+        </div>
+      </div>
+      <div class="director-two">
+        <div class="director-two-img-box">
+          <img
+            src="Mukut Bahadur Rayamajhi_pp.jpg"
+            alt="directortwo"
+            class="director-two-img"
+          />
+          <p style="color: #444444">Mukut Bahadur Rayamajhi</p>
+        </div>
+        <div class="director-two-text">
+          <h1 style="color: green">Message from Director</h1>
+          <p>
+            I am delighted to introduce Manjushree Overseas Pvt. Ltd. which is a
+            trusted and faithful name in the field of overseas employment of
+            manpower and human resources. The company runs an efficient network
+            through Nepal and capable of recruiting personnel to fulfill the
+            requirement of our valuable overseas client. Nepal is blessed with
+            abundance of manpower and is in search of exporting its manpower to
+            other countries. Nepal has earned reputation and good name and fame
+            of producing workers who are very dedicated, loyal, honest and
+            hardworking and able to get the satisfaction of their employer in
+            their respective field. Manjushree is capable of fulfilling the
+            recruitment of skilled, semi skilled and un-skilled workers for
+            present world labor market within soonest time that is required by
+            any employer.
+          </p>
+          <button>Read More</button>
+        </div>
+      </div>
+      <div class="director-three">
+        <div class="director-three-text">
+          <h1 style="color: green">Message from Director</h1>
+          <p>
+            Welcome to Manjushree Overseas Service (P) Ltd., which is rendering
+            service in the field of manpower recruitment for the global market.
+            We especially welcome people who are willing to work abroad. Our
+            firm has always believed in the philosophy of quality and our motto
+            is to make our Customers delighted with “Total Satisfaction” through
+            personal, quality as well as professional and continue to uphold
+            this distinction.
+          </p>
+          <button>Read More</button>
+        </div>
+        <div class="director-three-img-box">
+          <img
+            src="chariman-prasidha-sir_0_0.jpg"
+            alt="chairman"
+            class="director-three-img"
+          />
+          <p style="color: #444444">Prasidha Narsimha Rana</p>
+        </div>
+      </div>
+      <div class="director-four">
+        <div class="director-four-img-box">
+          <img
+            src="Hari Krishna Dhami.jpg"
+            alt="aj"
+            class="director-four-img"
+          />
+          <p style="color: #444444">Hari Krishna Dhami</p>
+        </div>
+        <div class="director-four-text">
+          <h1 style="color: green">Message from Director</h1>
+          <p>
+            I would like to bring upon your Generous Notice that “Manjushree
+            Overseas Private Limited” stands for all Quality Services honestly
+            pursuing the Motto: “Right Person at the Right Time and Place”, that
+            to meet Human Work Forces Requisition of our Esteemed Employing
+            Companies abroad
+          </p>
+          <p>
+            We have been working in this line of Business with Excellent Track
+            Records for more than a Decade. We are recruiting the most
+            Appropriate and Diligent Nepalese Workers primarily for the GCC
+            Nations and Malaysia, besides we have Limited Business with our
+            Employing Partners in Japan, Europe and few Far East Countries.
+          </p>
+          <button>Read More</button>
+        </div>
+      </div>
+      <div class="map-iframe">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d747.3597440547636!2d84.44055911833762!3d27.67334270728803!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2snp!4v1762799310033!5m2!1sen!2snp"
+          width="100%"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      <div class="contact-div-box">
+        <div class="contact-div">
+          <h2>Contact</h2>
+        </div>
+        <div class="contact-div-two">
+          <p>Manjushree Overseas Service (P.) Ltd.</p>
+        </div>
+
+        <div class="contact-div-three">
+          <p>📍 P.O.Box: 21670, Kathmandu, Nepal</p>
+          <p>📞 +977 1 4546052</p>
+          <p>📧 info@manjushreeoverseas.com.np,</p>
+          <p>mukut@manjushreeoverseas.com.np,</p>
+          <p>hari@manjushreeoverseas.com.np,</p>
+          <p>hr@manjushreeoverseas.com.np</p>
+        </div>
+      </div>
+      <div class="footer-div">
+        <p>© 2025 MANJUSHREE OVERSEAS PVT. LTD., All rights reserved.</p>
+      </div>
+    </div>
+  </body>
+</html>
